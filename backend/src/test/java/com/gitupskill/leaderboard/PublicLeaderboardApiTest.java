@@ -126,6 +126,25 @@ class PublicLeaderboardApiTest {
         mockMvc.perform(get("/api/v1/public/leaderboard").param("me", "-invalid-user-"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.title").value("Invalid Request"));
+
+        mockMvc.perform(get("/api/v1/public/leaderboard").param("sort", "stars"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.title").value("Invalid Request"));
+    }
+
+    @Test
+    void getLeaderboard_sortRecentReturnsMostRecentlyScannedFirstExcludingZeroXp() throws Exception {
+        mockMvc.perform(get("/api/v1/public/leaderboard")
+                        .param("sort", "recent")
+                        .param("size", "3"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(5))
+                .andExpect(jsonPath("$.size").value(3))
+                .andExpect(jsonPath("$.hasNext").value(true))
+                .andExpect(jsonPath("$.entries", hasSize(3)))
+                .andExpect(jsonPath("$.entries[0].githubUsername").value("BronzeDev"))
+                .andExpect(jsonPath("$.entries[1].githubUsername").value("GoldBeta"))
+                .andExpect(jsonPath("$.entries[2].githubUsername").value("DiamondOne"));
     }
 
     private GitUpskillSnapshot snapshot(

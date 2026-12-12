@@ -25,6 +25,10 @@ public class InMemoryGitUpskillPersistenceAdapter implements GitUpskillPersisten
             .thenComparing(GitUpskillSnapshot::scannedAt)
             .thenComparing(GitUpskillSnapshot::canonicalUsername);
 
+    private static final Comparator<GitUpskillSnapshot> RECENT_SCAN_ORDER = Comparator
+            .comparing(GitUpskillSnapshot::scannedAt, Comparator.nullsLast(Comparator.reverseOrder()))
+            .thenComparing(GitUpskillSnapshot::canonicalUsername);
+
     private final Cache<String, GitUpskillSnapshot> snapshots = Caffeine.newBuilder()
             .maximumSize(10_000)
             .expireAfterWrite(Duration.ofHours(2))
@@ -77,6 +81,25 @@ public class InMemoryGitUpskillPersistenceAdapter implements GitUpskillPersisten
 
         boolean hasNext = toIndex < filtered.size();
         return new LeaderboardPage(List.copyOf(entries), totalCount, safePage, safeSize, hasNext);
+    }
+
+    @Override
+    public LeaderboardPage findRecentlyScanned(int size) {
+        int safeSize = Math.max(1, Math.min(50, size));
+        List<GitUpskillSnapshot> sorted = snapshots.asMap().values().stream()
+                .filter(s -> s.totalXp() > 0)
+                .sorted(RECENT_SCAN_ORDER)
+                .toList();
+
+        long totalCount = sorted.size();
+        int toIndex = Math.min(sorted.size(), safeSize);
+        List<LeaderboardEntry> entries = new ArrayList<>(toIndex);
+        for (int i = 0; i < toIndex; i++) {
+            entries.add(toLeaderboardEntry(sorted.get(i), (long) i + 1));
+        }
+
+        boolean hasNext = toIndex < sorted.size();
+        return new LeaderboardPage(List.copyOf(entries), totalCount, 0, safeSize, hasNext);
     }
 
     @Override

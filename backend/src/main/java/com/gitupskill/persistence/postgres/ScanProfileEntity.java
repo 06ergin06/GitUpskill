@@ -21,7 +21,10 @@ import java.util.UUID;
                         columnList = "total_xp DESC, level DESC, unlocked_nodes_count DESC, last_scanned_at ASC"),
                 @Index(
                         name = "idx_scan_profiles_rank_xp",
-                        columnList = "character_rank, total_xp DESC")
+                        columnList = "character_rank, total_xp DESC"),
+                @Index(
+                        name = "idx_scan_profiles_last_scanned_at",
+                        columnList = "last_scanned_at DESC")
         })
 public class ScanProfileEntity {
 

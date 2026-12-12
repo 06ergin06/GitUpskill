@@ -141,6 +141,7 @@ export async function fetchPublicGitUpskill(
 export interface FetchLeaderboardParams {
   rank?: CharacterRankCode | "ALL";
   q?: string;
+  sort?: "xp" | "recent";
   page?: number;
   size?: number;
   me?: string;
@@ -156,6 +157,9 @@ export async function fetchPublicLeaderboard(
   }
   if (params.q && params.q.trim().length > 0) {
     searchParams.set("q", params.q.trim());
+  }
+  if (params.sort === "recent") {
+    searchParams.set("sort", "recent");
   }
   if (typeof params.page === "number" && params.page >= 0) {
     searchParams.set("page", String(params.page));

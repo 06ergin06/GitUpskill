@@ -270,7 +270,14 @@ export function GitUpskillWorkspace({
         setAuthStatus(status);
       }
     });
-    fetchPublicLeaderboard({ page: 0, size: 3 })
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublicLeaderboard({ sort: "recent", page: 0, size: 3 })
       .then((lb) => {
         if (active) {
           setLeaderboardTotalCount(lb.totalCount);
@@ -283,7 +290,7 @@ export function GitUpskillWorkspace({
     return () => {
       active = false;
     };
-  }, []);
+  }, [leaderboardRefreshKey]);
 
   const applyLoadedSnapshot = useCallback(
     (

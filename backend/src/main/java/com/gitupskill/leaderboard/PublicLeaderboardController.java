@@ -38,6 +38,7 @@ public class PublicLeaderboardController {
     public ResponseEntity<LeaderboardResponse> getLeaderboard(
             @RequestParam(name = "rank", required = false) String rawRank,
             @RequestParam(name = "q", required = false) String rawSearch,
+            @RequestParam(name = "sort", required = false, defaultValue = "xp") String rawSort,
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name = "size", defaultValue = "20") int size,
             @RequestParam(name = "me", required = false) String rawMe) {
@@ -47,11 +48,14 @@ public class PublicLeaderboardController {
         }
 
         int clampedSize = Math.max(MIN_SIZE, Math.min(MAX_SIZE, size));
+        boolean sortRecent = parseSortRecent(rawSort);
         CharacterRank rankFilter = parseRankFilter(rawRank);
         String validatedSearch = validateSearch(rawSearch);
         GitHubUsername validatedMe = parseOptionalMe(rawMe);
 
-        LeaderboardPage result = persistencePort.findLeaderboard(rankFilter, validatedSearch, page, clampedSize);
+        LeaderboardPage result = sortRecent
+                ? persistencePort.findRecentlyScanned(clampedSize)
+                : persistencePort.findLeaderboard(rankFilter, validatedSearch, page, clampedSize);
 
         List<LeaderboardEntryResponse> entries = result.entries().stream()
                 .map(LeaderboardEntryResponse::fromDomain)
@@ -70,6 +74,20 @@ public class PublicLeaderboardController {
                 result.size(),
                 result.hasNext(),
                 myEntry));
+    }
+
+    private boolean parseSortRecent(String rawSort) {
+        if (rawSort == null || rawSort.isBlank()) {
+            return false;
+        }
+        String normalized = rawSort.trim().toLowerCase(Locale.ROOT);
+        if ("xp".equals(normalized)) {
+            return false;
+        }
+        if ("recent".equals(normalized)) {
+            return true;
+        }
+        throw new IllegalArgumentException("Unsupported sort parameter.");
     }
 
     private CharacterRank parseRankFilter(String rawRank) {
