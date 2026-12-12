@@ -150,6 +150,41 @@ class LeaderboardPersistenceAndRankingTest {
         assertThat(myRank.get().scannedReposCount()).isEqualTo(5);
     }
 
+    @Test
+    void inMemoryAndPostgresAdapters_returnRecentlyScannedOrderedByLastScannedAtDesc() {
+        InMemoryGitUpskillPersistenceAdapter adapter = new InMemoryGitUpskillPersistenceAdapter();
+        adapter.save(snapshot("empty-latest", 0, 1, CharacterRank.BRONZE, 0, "2026-12-02T20:00:00Z"));
+        adapter.save(snapshot("older-high-xp", 9000, 15, CharacterRank.GRAND_ARCHITECT, 25, "2026-12-01T10:00:00Z"));
+        adapter.save(snapshot("newest-low-xp", 500, 2, CharacterRank.BRONZE, 3, "2026-12-02T15:00:00Z"));
+        adapter.save(snapshot("tie-b", 1200, 4, CharacterRank.SILVER, 5, "2026-12-02T12:00:00Z"));
+        adapter.save(snapshot("tie-a", 1200, 4, CharacterRank.SILVER, 5, "2026-12-02T12:00:00Z"));
+
+        LeaderboardPage recent = adapter.findRecentlyScanned(3);
+        assertThat(recent.totalCount()).isEqualTo(4);
+        assertThat(recent.hasNext()).isTrue();
+        assertThat(recent.entries())
+                .extracting(LeaderboardEntry::canonicalUsername)
+                .containsExactly("newest-low-xp", "tie-a", "tie-b");
+
+        ScanProfileJpaRepository pgRepo = mock(ScanProfileJpaRepository.class);
+        ScanSnapshotJpaRepository snapshotRepo = mock(ScanSnapshotJpaRepository.class);
+        PostgresGitUpskillPersistenceAdapter pgAdapter = new PostgresGitUpskillPersistenceAdapter(
+                pgRepo, snapshotRepo, new ObjectMapper().findAndRegisterModules());
+
+        Instant scannedAt = Instant.parse("2026-12-02T15:00:00Z");
+        ScanProfileEntity entity = new ScanProfileEntity(UUID.randomUUID(), "newest-low-xp", "newest-low-xp", scannedAt);
+        entity.updateFromScan("newest-low-xp", 500, 2, CharacterRank.BRONZE, 3, 31, 2, "snap-1", scannedAt);
+        PageRequest pageable = PageRequest.of(0, 3);
+        when(pgRepo.findRecentlyScanned(eq(pageable)))
+                .thenReturn(new PageImpl<>(List.of(entity), pageable, 1));
+
+        LeaderboardPage pgRecent = pgAdapter.findRecentlyScanned(3);
+        assertThat(pgRecent.entries())
+                .extracting(LeaderboardEntry::canonicalUsername)
+                .containsExactly("newest-low-xp");
+        verify(pgRepo).findRecentlyScanned(pageable);
+    }
+
     private GitUpskillSnapshot snapshot(
             String username,
             int totalXp,

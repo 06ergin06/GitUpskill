@@ -136,6 +136,25 @@ public class PostgresGitUpskillPersistenceAdapter implements GitUpskillPersisten
 
     @Override
     @Transactional(readOnly = true)
+    public LeaderboardPage findRecentlyScanned(int size) {
+        int safeSize = Math.max(1, Math.min(50, size));
+        Page<ScanProfileEntity> resultPage = profileRepository.findRecentlyScanned(PageRequest.of(0, safeSize));
+        List<ScanProfileEntity> content = resultPage.getContent();
+        List<LeaderboardEntry> entries = new ArrayList<>(content.size());
+        for (int i = 0; i < content.size(); i++) {
+            entries.add(toLeaderboardEntry(content.get(i), i + 1L));
+        }
+
+        return new LeaderboardPage(
+                List.copyOf(entries),
+                resultPage.getTotalElements(),
+                0,
+                safeSize,
+                resultPage.hasNext());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public Optional<LeaderboardEntry> findProfileRankPosition(String canonicalUsername) {
         if (canonicalUsername == null || canonicalUsername.isBlank()) {
             return Optional.empty();

@@ -17,5 +17,7 @@ public interface GitUpskillPersistencePort {
             int page,
             int size);
 
+    LeaderboardPage findRecentlyScanned(int size);
+
     Optional<LeaderboardEntry> findProfileRankPosition(String canonicalUsername);
 }
