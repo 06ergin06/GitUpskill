@@ -169,11 +169,16 @@ class XpCalculationAndBossQuestTest {
         assertThat(platinumResult.characterRank()).isEqualTo(CharacterRank.PLATINUM);
         assertThat(platinumResult.depthScore()).isLessThan(75);
 
-        // 3) Zero-star deep veteran with 85 mature/tested repos over 9 years -> Grand Architect (depth >= 75)
+        // 3) Zero-star deep veteran with 85 mature/tested repos over 9 years across all core domains -> Grand Architect (depth >= 75)
+        List<String> veteranStack = List.of(
+                "typescript", "react", "nextjs", "tailwind-css",
+                "nodejs-backend", "postgresql", "docker", "github-actions", "automated-testing",
+                "ai-ml-core", "embedded-c", "c-cpp-systems"
+        );
         List<DetectedSkillSignal> zeroStarDeepSignals = new java.util.ArrayList<>();
         for (int repoIdx = 1; repoIdx <= 25; repoIdx++) {
             String repoName = "deep-service-" + repoIdx;
-            for (String skillId : broadStack) {
+            for (String skillId : veteranStack) {
                 zeroStarDeepSignals.add(new DetectedSkillSignal(
                         skillId, repoName, "src/main", ArtifactType.PACKAGE_JSON, 280, 90, "Mature 0-star repo"));
             }

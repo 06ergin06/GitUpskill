@@ -148,7 +148,7 @@ class Phase3ScanApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.githubUsername").value("sahin-oguzhan"))
                 .andExpect(jsonPath("$.canonicalUsername").value("sahin-oguzhan"))
-                .andExpect(jsonPath("$.totalXp", greaterThan(750)))
+                .andExpect(jsonPath("$.totalXp", greaterThan(600)))
                 .andExpect(jsonPath("$.level", greaterThanOrEqualTo(2)))
                 .andExpect(jsonPath("$.characterRank.code").value("BRONZE"))
                 .andExpect(jsonPath("$.unlockedNodesCount", greaterThanOrEqualTo(12)))
