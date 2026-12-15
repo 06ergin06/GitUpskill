@@ -163,12 +163,12 @@ export const SKILL_QUEST_CATALOG: Record<string, LocalizedSkillQuestEntry> = {
   },
   "rust-systems": {
     summary: {
-      tr: "Bellek güvenli Rust servisleri ve asenkron çalışma ortamları (Tokio, Axum, Actix).",
-      en: "Memory-safe Rust services and async runtimes (Tokio, Axum, Actix).",
+      tr: "Bellek güvenli sistem programlama, sahiplik, eşzamanlılık ve asenkron çalışma ortamları (Tokio, Axum, Actix).",
+      en: "Memory-safe systems programming, ownership, concurrency, and async runtimes (Tokio, Axum, Actix).",
     },
     questBrief: {
-      tr: "Cargo, Tokio ve Axum veya Actix-web ile sıfır maliyetli asenkron bir Rust servisi geliştir.",
-      en: "Build a zero-cost async Rust service with Cargo, Tokio, and Axum or Actix-web.",
+      tr: "Cargo, Tokio ve Axum veya Actix-web ile sıfır maliyetli asenkron bir Rust sistem servisi geliştir.",
+      en: "Build a zero-cost async Rust systems service with Cargo, Tokio, and Axum or Actix-web.",
     },
     questCriteria: {
       tr: [

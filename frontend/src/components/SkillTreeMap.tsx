@@ -96,7 +96,7 @@ const COL_X = [18, 278, 538] as const;
  * Keeps every prerequisite branch crystal-clear and readable across all 9 verticals.
  */
 const NODE_POSITIONS: Record<string, { x: number; y: number }> = {
-  // Backend & API (10 nodes)
+  // Backend & API (9 nodes)
   "java-core": { x: COL_X[0], y: 34 },
   "spring-boot": { x: COL_X[1], y: 34 },
   "api-security": { x: COL_X[2], y: 34 },
@@ -106,7 +106,6 @@ const NODE_POSITIONS: Record<string, { x: number; y: number }> = {
   "nodejs-backend": { x: COL_X[0], y: 166 },
   "go-backend": { x: COL_X[1], y: 166 },
   "dotnet-backend": { x: COL_X[2], y: 166 },
-  "rust-systems": { x: COL_X[0], y: 232 },
 
   // Frontend & Mobile (9 nodes — clean zero-crossing fan from TypeScript)
   typescript: { x: COL_X[0], y: 324 },
@@ -147,9 +146,10 @@ const NODE_POSITIONS: Record<string, { x: number; y: number }> = {
   "embedded-rtos": { x: COL_X[1], y: 1204 },
   "embedded-rust": { x: COL_X[1], y: 1270 },
 
-  // Systems & Low-Level (3 nodes)
+  // Systems & Low-Level (4 nodes)
   "c-cpp-systems": { x: COL_X[0], y: 1374 },
   "linux-kernel-ebpf": { x: COL_X[1], y: 1374 },
+  "rust-systems": { x: COL_X[2], y: 1374 },
   "zig-asm-wasm": { x: COL_X[1], y: 1440 },
 };
 

@@ -22,7 +22,7 @@ public class SkillTreeCatalog {
 
     public SkillTreeCatalog() {
         List<SkillNodeDefinition> definitions = List.of(
-                // === BACKEND & API ECOSYSTEM (10 nodes) ===
+                // === BACKEND & API ECOSYSTEM (9 nodes) ===
                 new SkillNodeDefinition(
                         "java-core", "Java / Kotlin JVM", SkillCategory.BACKEND, 1, 220, 460,
                         List.of(), "Maven/Gradle JVM architecture, Java 17/21, and Kotlin engineering."),
@@ -44,9 +44,6 @@ public class SkillTreeCatalog {
                 new SkillNodeDefinition(
                         "dotnet-backend", "C# / .NET Core", SkillCategory.BACKEND, 1, 250, 520,
                         List.of(), "Modern .NET 8/9 ASP.NET Core APIs, dependency injection, and minimal APIs."),
-                new SkillNodeDefinition(
-                        "rust-systems", "Rust Systems & Web", SkillCategory.BACKEND, 2, 270, 540,
-                        List.of(), "Memory-safe Rust services and async runtimes (Tokio, Axum, Actix-web)."),
                 new SkillNodeDefinition(
                         "graphql-grpc", "GraphQL & gRPC APIs", SkillCategory.BACKEND, 2, 260, 520,
                         List.of(), "Strongly typed GraphQL, Apollo, tRPC, and high-throughput gRPC/Protobuf contracts."),
@@ -149,7 +146,7 @@ public class SkillTreeCatalog {
                         "embedded-rust", "Embedded Rust (no_std)", SkillCategory.EMBEDDED, 2, 280, 580,
                         List.of("embedded-c"), "Memory-safe firmware with embedded-hal, cortex-m, Embassy, RTIC, ESP-HAL, and probe-rs."),
 
-                // === SYSTEMS & LOW-LEVEL ENGINEERING (3 nodes) ===
+                // === SYSTEMS & LOW-LEVEL ENGINEERING (4 nodes) ===
                 new SkillNodeDefinition(
                         "c-cpp-systems", "C / C++ Systems & Build", SkillCategory.SYSTEMS, 1, 230, 500,
                         List.of(), "Native systems code with CMake, Make, Meson, Bazel, C/C++ toolchains, and low-level craft."),
@@ -158,7 +155,10 @@ public class SkillTreeCatalog {
                         List.of("c-cpp-systems"), "Linux kernel modules, eBPF observability, POSIX/system calls, io_uring, and low-level daemons."),
                 new SkillNodeDefinition(
                         "zig-asm-wasm", "Zig, Assembly & WebAssembly", SkillCategory.SYSTEMS, 2, 270, 560,
-                        List.of("c-cpp-systems"), "Low-level builds with Zig, assembly (.s/.asm), linker scripts, and WebAssembly targets.")
+                        List.of("c-cpp-systems"), "Low-level builds with Zig, assembly (.s/.asm), linker scripts, and WebAssembly targets."),
+                new SkillNodeDefinition(
+                        "rust-systems", "Rust Systems Programming", SkillCategory.SYSTEMS, 2, 270, 540,
+                        List.of(), "Memory-safe systems programming, ownership, concurrency, and async runtimes (Tokio, Axum, Actix-web).")
         );
 
         Map<String, SkillNodeDefinition> map = new LinkedHashMap<>();
