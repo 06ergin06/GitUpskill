@@ -85,15 +85,15 @@ const RANK_PROGRESS_STYLE: Record<
 };
 
 const CANVAS_W = 760;
-const CANVAS_H = 1004;
+const CANVAS_H = 1518;
 const NODE_W = 204;
 const NODE_H = 54;
 
 const COL_X = [18, 278, 538] as const;
 
 /**
- * Hand-crafted zero-crossing 31-node DAG layout across 3 depth columns (Root -> Core -> Advanced).
- * Keeps every prerequisite branch crystal-clear and readable across all 6 verticals.
+ * Hand-crafted zero-crossing 40-node DAG layout across 3 depth columns (Root -> Core -> Advanced).
+ * Keeps every prerequisite branch crystal-clear and readable across all 9 verticals.
  */
 const NODE_POSITIONS: Record<string, { x: number; y: number }> = {
   // Backend & API (10 nodes)
@@ -136,6 +136,21 @@ const NODE_POSITIONS: Record<string, { x: number; y: number }> = {
   // CI/CD & Test (2 nodes)
   "github-actions": { x: COL_X[0], y: 930 },
   "automated-testing": { x: COL_X[1], y: 930 },
+
+  // AI & ML (3 nodes)
+  "ai-ml-core": { x: COL_X[0], y: 1034 },
+  "llm-genai": { x: COL_X[1], y: 1034 },
+  "mlops-serving": { x: COL_X[1], y: 1100 },
+
+  // Embedded & RTOS (3 nodes)
+  "embedded-c": { x: COL_X[0], y: 1204 },
+  "embedded-rtos": { x: COL_X[1], y: 1204 },
+  "embedded-rust": { x: COL_X[1], y: 1270 },
+
+  // Systems & Low-Level (3 nodes)
+  "c-cpp-systems": { x: COL_X[0], y: 1374 },
+  "linux-kernel-ebpf": { x: COL_X[1], y: 1374 },
+  "zig-asm-wasm": { x: COL_X[1], y: 1440 },
 };
 
 const LANE_BANDS = [
@@ -144,6 +159,9 @@ const LANE_BANDS = [
   { key: "DATA_MESSAGING", labelTr: "Veri & Mesajlaşma", labelEn: "Data & Messaging", y: 594 },
   { key: "CONTAINERS_CLOUD", labelTr: "Konteyner & Bulut", labelEn: "Containers & Cloud", y: 752 },
   { key: "CICD_QUALITY", labelTr: "CI/CD & Test", labelEn: "CI/CD & Quality", y: 910 },
+  { key: "AI_ML", labelTr: "AI & ML", labelEn: "AI & ML", y: 1012 },
+  { key: "EMBEDDED", labelTr: "Gömülü & RTOS", labelEn: "Embedded & RTOS", y: 1182 },
+  { key: "SYSTEMS", labelTr: "Sistem & Düşük Seviye", labelEn: "Systems & Low-Level", y: 1352 },
 ] as const;
 
 export function SkillTreeMap({

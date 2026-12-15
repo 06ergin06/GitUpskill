@@ -16,6 +16,9 @@ export const CATEGORY_COMPARE_META: {
   { category: "CONTAINERS_ORCHESTRATION", labelTr: "Konteyner & Orkestrasyon", labelEn: "Containers & K8s" },
   { category: "CLOUD_IAC", labelTr: "Bulut & IaC", labelEn: "Cloud & IaC" },
   { category: "CICD_QUALITY", labelTr: "CI/CD & Test", labelEn: "CI/CD & Quality" },
+  { category: "AI_ML", labelTr: "AI & ML", labelEn: "AI & ML" },
+  { category: "EMBEDDED", labelTr: "Gömülü & RTOS", labelEn: "Embedded & RTOS" },
+  { category: "SYSTEMS", labelTr: "Sistem & Düşük Seviye", labelEn: "Systems & Low-Level" },
 ];
 
 export interface CategoryComparison {

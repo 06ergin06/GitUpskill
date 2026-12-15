@@ -14,5 +14,7 @@ public enum ArtifactType {
     GITHUB_WORKFLOW,
     GITLAB_CI,
     TERRAFORM,
+    EMBEDDED_MANIFEST,
+    SYSTEMS_BUILD,
     REPO_METADATA
 }

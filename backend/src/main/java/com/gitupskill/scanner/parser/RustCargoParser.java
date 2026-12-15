@@ -88,6 +88,26 @@ public class RustCargoParser implements ArtifactParser {
             signals.add(signal("automated-testing", file, 220, 50, "Rust automated testing / benchmarking"));
         }
 
+        if (containsAny(lower,
+                "embedded-hal", "cortex-m", "embassy-executor", "embassy-stm32", "embassy-nrf",
+                "esp-hal", "esp-idf-sys", "rtic", "panic-halt", "defmt", "probe-rs",
+                "stm32f4xx-hal", "nrf52840-hal", "nrf52-hal", "atsamd-hal")) {
+            int embedBonus = containsAny(lower, "embedded-hal", "cortex-m", "embassy-", "esp-hal", "rtic") ? 55 : 35;
+            signals.add(signal("embedded-rust", file, 270, embedBonus, "Embedded Rust (no_std) firmware crate"));
+        }
+
+        if (containsAny(lower, "\ntch =", "\ntch=", "candle-core", "candle =", "candle=", "dfdx", "linfa")) {
+            signals.add(signal("ai-ml-core", file, 260, 45, "Rust ML framework (tch/Candle/Burn)"));
+        }
+
+        if (containsAny(lower, "tokenizers", "llama-cpp", "mistralrs", "candle-transformers")) {
+            signals.add(signal("llm-genai", file, 260, 40, "Rust LLM / tokenizer runtime"));
+        }
+
+        if (containsAny(lower, "onnx", "tract-onnx", "\nort =", "\nort=")) {
+            signals.add(signal("mlops-serving", file, 270, 35, "Rust ONNX / model serving runtime"));
+        }
+
         return signals;
     }
 

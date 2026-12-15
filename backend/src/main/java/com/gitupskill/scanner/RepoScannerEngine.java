@@ -44,13 +44,15 @@ public class RepoScannerEngine {
 
     private static final Set<String> SOURCE_EXTENSIONS = Set.of(
             ".java", ".kt", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs",
-            ".vue", ".svelte", ".py", ".go", ".cs", ".rs", ".dart", ".swift", ".sql");
+            ".vue", ".svelte", ".py", ".go", ".cs", ".rs", ".dart", ".swift", ".sql",
+            ".c", ".h", ".cpp", ".hpp", ".cc", ".cxx", ".hh", ".ino",
+            ".zig", ".asm", ".s");
 
     private static final Pattern TEST_FILE_PATTERN = Pattern.compile(
             "(^|/)("
-                    + ".*(test|tests|spec)\\.(java|kt|cs|ts|tsx|js|jsx|swift)"
-                    + "|.*_test\\.(go|py|rs|dart)"
-                    + "|test_.*\\.py"
+                    + ".*(test|tests|spec)\\.(java|kt|cs|ts|tsx|js|jsx|swift|c|cc|cpp|h|hpp|ino|zig)"
+                    + "|.*_test\\.(go|py|rs|dart|c|cc|cpp|zig)"
+                    + "|test_.*\\.(py|c|cc|cpp)"
                     + ")$",
             Pattern.CASE_INSENSITIVE);
 
@@ -223,6 +225,45 @@ public class RepoScannerEngine {
                             "Swift / Apple ecosystem application"));
                 }
             }
+            if (treeSignals.sourceEcosystems().contains(SourceEcosystem.C_CPP)) {
+                boolean hasEmbeddedSignal = repoSignals.stream().anyMatch(s -> s.skillId().equals("embedded-c"));
+                if (treeSignals.arduinoPath() != null && !hasEmbeddedSignal) {
+                    repoSignals.add(new DetectedSkillSignal(
+                            "embedded-c",
+                            repo.name(),
+                            treeSignals.arduinoPath(),
+                            ArtifactType.REPO_METADATA,
+                            210,
+                            35,
+                            "Arduino / embedded C++ firmware sketch"));
+                } else {
+                    boolean hasNativeSignal = repoSignals.stream().anyMatch(s ->
+                            s.skillId().equals("c-cpp-systems") || s.skillId().equals("embedded-c"));
+                    if (!hasNativeSignal && treeSignals.cSourcePath() != null) {
+                        repoSignals.add(new DetectedSkillSignal(
+                                "c-cpp-systems",
+                                repo.name(),
+                                treeSignals.cSourcePath(),
+                                ArtifactType.REPO_METADATA,
+                                190,
+                                30,
+                                "C/C++ native systems source tree"));
+                    }
+                }
+            }
+            if (treeSignals.sourceEcosystems().contains(SourceEcosystem.ZIG_ASM)) {
+                boolean hasZigSignal = repoSignals.stream().anyMatch(s -> s.skillId().equals("zig-asm-wasm"));
+                if (!hasZigSignal && treeSignals.zigAsmPath() != null) {
+                    repoSignals.add(new DetectedSkillSignal(
+                            "zig-asm-wasm",
+                            repo.name(),
+                            treeSignals.zigAsmPath(),
+                            ArtifactType.REPO_METADATA,
+                            210,
+                            30,
+                            "Zig / assembly low-level source files"));
+                }
+            }
 
             for (DetectedSkillSignal raw : repoSignals) {
                 allSignals.add(applyQualityMultiplier(raw, qualityMultiplier, qualityBadge));
@@ -316,6 +357,10 @@ public class RepoScannerEngine {
             case DOTNET_CSPROJ -> tree.sourceEcosystems().contains(SourceEcosystem.DOTNET);
             case RUST_CARGO -> tree.sourceEcosystems().contains(SourceEcosystem.RUST);
             case FLUTTER_PUBSPEC -> tree.sourceEcosystems().contains(SourceEcosystem.DART);
+            case EMBEDDED_MANIFEST -> tree.sourceEcosystems().contains(SourceEcosystem.C_CPP)
+                    || tree.sourceEcosystems().contains(SourceEcosystem.RUST);
+            case SYSTEMS_BUILD -> tree.sourceEcosystems().contains(SourceEcosystem.C_CPP)
+                    || tree.sourceEcosystems().contains(SourceEcosystem.ZIG_ASM);
             // Direct infrastructure/CI parsers read real executable config directly -> always exempt
             case DOCKERFILE, KUBERNETES_MANIFEST, TERRAFORM, GITHUB_WORKFLOW, GITLAB_CI, REPO_METADATA -> true;
         };
@@ -329,6 +374,9 @@ public class RepoScannerEngine {
         String tsconfigPath = null;
         int engineeringFileCount = 0;
         long totalEngineeringBytes = 0L;
+        String cSourcePath = null;
+        String arduinoPath = null;
+        String zigAsmPath = null;
         EnumSet<SourceEcosystem> sourceEcosystems = EnumSet.noneOf(SourceEcosystem.class);
 
         for (GitHubRepoClient.RepoTreeEntry entry : entries) {
@@ -351,6 +399,16 @@ public class RepoScannerEngine {
 
                 if (ecosystem != null) {
                     sourceEcosystems.add(ecosystem);
+                    if (ecosystem == SourceEcosystem.C_CPP) {
+                        if (cSourcePath == null) {
+                            cSourcePath = normalized;
+                        }
+                        if (lower.endsWith(".ino") && arduinoPath == null) {
+                            arduinoPath = normalized;
+                        }
+                    } else if (ecosystem == SourceEcosystem.ZIG_ASM && zigAsmPath == null) {
+                        zigAsmPath = normalized;
+                    }
                 }
                 if (isSource || isInfra) {
                     engineeringFileCount++;
@@ -385,6 +443,9 @@ public class RepoScannerEngine {
                 tsconfigPath,
                 engineeringFileCount,
                 totalEngineeringBytes,
+                cSourcePath,
+                arduinoPath,
+                zigAsmPath,
                 Set.copyOf(sourceEcosystems));
     }
 
@@ -411,6 +472,8 @@ public class RepoScannerEngine {
             case ".rs" -> SourceEcosystem.RUST;
             case ".dart" -> SourceEcosystem.DART;
             case ".swift" -> SourceEcosystem.SWIFT;
+            case ".c", ".h", ".cpp", ".hpp", ".cc", ".cxx", ".hh", ".ino" -> SourceEcosystem.C_CPP;
+            case ".zig", ".asm", ".s" -> SourceEcosystem.ZIG_ASM;
             default -> null;
         };
     }
@@ -520,7 +583,9 @@ public class RepoScannerEngine {
         DOTNET,
         RUST,
         DART,
-        SWIFT
+        SWIFT,
+        C_CPP,
+        ZIG_ASM
     }
 
     record RepoTreeSignals(
@@ -531,6 +596,9 @@ public class RepoScannerEngine {
             String tsconfigPath,
             int engineeringFileCount,
             long totalEngineeringBytes,
+            String cSourcePath,
+            String arduinoPath,
+            String zigAsmPath,
             Set<SourceEcosystem> sourceEcosystems) {
 
         boolean passesEngineeringGate() {

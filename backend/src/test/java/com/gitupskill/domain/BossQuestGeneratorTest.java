@@ -23,7 +23,7 @@ class BossQuestGeneratorTest {
         List<BossQuest> quests = generator.generateAllQuests(evaluation.nodes());
 
         int totalNodes = catalog.allNodes().size();
-        assertThat(totalNodes).isEqualTo(31);
+        assertThat(totalNodes).isEqualTo(40);
         assertThat(quests).hasSize(totalNodes - 2);
         assertThat(quests)
                 .extracting(BossQuest::targetSkillId)

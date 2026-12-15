@@ -116,6 +116,18 @@ public class GradleBuildParser implements ArtifactParser {
                     lower.contains("testcontainers") ? "Gradle JUnit/Kotest + Testcontainers" : "Automated Gradle test suite"));
         }
 
+        if (containsAny(lower, "ai.djl", "deeplearning4j", "org.nd4j")) {
+            signals.add(signal("ai-ml-core", file, 260, 45, "JVM ML runtime in Gradle (DJL / DeepLearning4J)"));
+        }
+
+        if (containsAny(lower, "langchain4j", "spring-ai")) {
+            signals.add(signal("llm-genai", file, 260, 45, "JVM LLM integration in Gradle (LangChain4j / Spring AI)"));
+        }
+
+        if (containsAny(lower, "onnxruntime", "triton")) {
+            signals.add(signal("mlops-serving", file, 260, 35, "JVM model serving runtime in Gradle (ONNX / Triton)"));
+        }
+
         return signals;
     }
 

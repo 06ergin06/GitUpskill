@@ -97,6 +97,28 @@ public class PythonManifestParser implements ArtifactParser {
             signals.add(signal("automated-testing", file, 220, testBonus, "Automated Python pytest test suite"));
         }
 
+        if (containsAny(lower,
+                "torch", "tensorflow", "jax", "scikit-learn", "sklearn", "keras",
+                "xgboost", "lightgbm", "catboost", "pytorch-lightning", "lightning", "accelerate")) {
+            int mlBonus = containsAny(lower, "torch", "tensorflow", "jax", "pytorch-lightning") ? 55 : 35;
+            signals.add(signal("ai-ml-core", file, 260, mlBonus, "Python ML framework (PyTorch/TensorFlow/JAX/scikit-learn)"));
+        }
+
+        if (containsAny(lower,
+                "transformers", "langchain", "llama-index", "llama_index", "openai", "anthropic",
+                "litellm", "vllm", "ollama", "sentence-transformers", "peft", "diffusers",
+                "huggingface-hub", "huggingface_hub", "dspy", "instructor", "outlines")) {
+            int llmBonus = containsAny(lower, "langchain", "llama-index", "llama_index", "transformers", "vllm") ? 50 : 30;
+            signals.add(signal("llm-genai", file, 270, llmBonus, "Python LLM / GenAI stack (Transformers/LangChain/OpenAI)"));
+        }
+
+        if (containsAny(lower,
+                "mlflow", "wandb", "dvc", "onnx", "onnxruntime", "bentoml", "optuna",
+                "tritonclient", "tensorrt", "kubeflow", "feast", "evidently", "great-expectations")) {
+            int mlopsBonus = containsAny(lower, "onnxruntime", "tritonclient", "bentoml", "mlflow") ? 50 : 30;
+            signals.add(signal("mlops-serving", file, 290, mlopsBonus, "Python MLOps & model serving tooling"));
+        }
+
         return signals;
     }
 

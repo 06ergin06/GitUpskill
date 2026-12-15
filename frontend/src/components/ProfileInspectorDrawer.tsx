@@ -103,6 +103,9 @@ export function ProfileInspectorDrawer({
     "CONTAINERS_ORCHESTRATION",
     "CLOUD_IAC",
     "CICD_QUALITY",
+    "AI_ML",
+    "EMBEDDED",
+    "SYSTEMS",
   ];
 
   const skillPct =

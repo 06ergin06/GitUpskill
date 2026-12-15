@@ -314,8 +314,8 @@ const TR_DICT: Dictionary = {
     leaderboardCta: "Sıralamayı İncele",
     liveProfilesLabel: "Son taranan geliştiriciler:",
     features: {
-      treeTitle: "31 Düğümlü Yetenek Ağacı",
-      treeDesc: "Backend, Frontend, Veri, Konteyner ve Bulut katmanlarında gerçek kod kanıtlarıyla XP kazan.",
+      treeTitle: "40 Düğümlü Yetenek Ağacı",
+      treeDesc: "Backend, Frontend, Veri, Konteyner, Bulut, AI/ML, Gömülü ve Sistem katmanlarında gerçek kod kanıtlarıyla XP kazan.",
       questsTitle: "Akıllı Boss Görevleri",
       questsDesc: "Eksik veya kilitli dallar için seviyene uygun somut proje görevleri al.",
       cardTitle: "Paylaşılabilir Geliştirici Kartı",
@@ -353,6 +353,9 @@ const TR_DICT: Dictionary = {
     CONTAINERS_ORCHESTRATION: "Konteyner & Orkestrasyon",
     CLOUD_IAC: "Bulut & IaC",
     CICD_QUALITY: "CI/CD & Test",
+    AI_ML: "AI & ML",
+    EMBEDDED: "Gömülü & RTOS",
+    SYSTEMS: "Sistem & Düşük Seviye",
   },
   statuses: {
     UNLOCKED: "Açık",
@@ -611,13 +614,13 @@ const EN_DICT: Dictionary = {
   welcome: {
     title: "Scan your GitHub profile, map your engineering stack.",
     description:
-      "Enter any GitHub username above to inspect public repositories, unlock your 31-node Skill Tree, and generate your Developer Card.",
+      "Enter any GitHub username above to inspect public repositories, unlock your 40-node Skill Tree, and generate your Developer Card.",
     scanCta: "Search Username",
     leaderboardCta: "Explore Leaderboard",
     liveProfilesLabel: "Recently scanned developers:",
     features: {
-      treeTitle: "31-Node Skill Tree",
-      treeDesc: "Earn XP across Backend, Frontend, Data, Containers, and Cloud from real repository artifacts.",
+      treeTitle: "40-Node Skill Tree",
+      treeDesc: "Earn XP across Backend, Frontend, Data, Containers, Cloud, AI/ML, Embedded, and Systems from real repository artifacts.",
       questsTitle: "Smart Boss Quests",
       questsDesc: "Get actionable project quests tailored to your unlocked stack and missing branches.",
       cardTitle: "Shareable Developer Card",
@@ -655,6 +658,9 @@ const EN_DICT: Dictionary = {
     CONTAINERS_ORCHESTRATION: "Containers & Orchestration",
     CLOUD_IAC: "Cloud & IaC",
     CICD_QUALITY: "CI/CD & Quality",
+    AI_ML: "AI & ML",
+    EMBEDDED: "Embedded & RTOS",
+    SYSTEMS: "Systems & Low-Level",
   },
   statuses: {
     UNLOCKED: "Unlocked",

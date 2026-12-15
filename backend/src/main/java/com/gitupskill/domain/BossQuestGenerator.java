@@ -11,7 +11,7 @@ import java.util.Set;
 
 /**
  * Generates actionable technical Boss Quests for locked and frontier (AVAILABLE) Skill Tree nodes
- * across all 31 multi-domain core engineering nodes with active-stack smart prioritization.
+ * across all 40 multi-domain core engineering nodes with active-stack smart prioritization.
  */
 @Service
 public class BossQuestGenerator {
@@ -188,7 +188,58 @@ public class BossQuestGenerator {
                     "Defeat the Regression Leviathan", BossQuest.Difficulty.EPIC, 400,
                     "Establish automated unit, integration, and E2E tests wired into CI across your stack.",
                     ".github/workflows/ci.yml",
-                    List.of("Add JUnit/Testcontainers, Vitest/Playwright, pytest, or go test suite", "Execute tests automatically in CI workflow", "Cover both happy paths and failure boundaries")))
+                    List.of("Add JUnit/Testcontainers, Vitest/Playwright, pytest, or go test suite", "Execute tests automatically in CI workflow", "Cover both happy paths and failure boundaries"))),
+
+            // AI / ML & Generative AI
+            Map.entry("ai-ml-core", new QuestBlueprint(
+                    "Awaken the Neural Forge", BossQuest.Difficulty.EPIC, 380,
+                    "Train, evaluate, and export a reproducible ML model using PyTorch, TensorFlow, JAX, or scikit-learn.",
+                    "pyproject.toml / requirements.txt",
+                    List.of("Add a ML framework dependency (PyTorch/TensorFlow/JAX/scikit-learn)", "Track reproducible training and evaluation metrics", "Ship inference code with unit tests"))),
+            Map.entry("llm-genai", new QuestBlueprint(
+                    "Summon the Language Oracle", BossQuest.Difficulty.EPIC, 420,
+                    "Build an LLM application with prompt templates, retrieval grounding, and safe output validation.",
+                    "pyproject.toml / package.json",
+                    List.of("Integrate an LLM SDK or Transformers/LangChain stack", "Ground prompts with retrieval and explicit context limits", "Add tests for prompt/output guardrails"))),
+            Map.entry("mlops-serving", new QuestBlueprint(
+                    "Tame the Model Serving Engine", BossQuest.Difficulty.LEGENDARY, 480,
+                    "Package, track, and serve a model behind a monitored inference endpoint using MLOps tooling.",
+                    "mlflow / onnx / bentoml config",
+                    List.of("Track experiments with MLflow, W&B, or DVC", "Export the model to ONNX or serve via BentoML/Triton", "Add latency and health checks for the inference service"))),
+
+            // Embedded & Real-Time Firmware
+            Map.entry("embedded-c", new QuestBlueprint(
+                    "Forge the Bare-Metal Circuit", BossQuest.Difficulty.NORMAL, 320,
+                    "Build a bare-metal or HAL firmware project with PlatformIO, ESP-IDF, STM32, or Arduino.",
+                    "platformio.ini / sdkconfig",
+                    List.of("Configure an embedded target board and framework", "Implement GPIO/peripheral driver logic outside main loop", "Add host-side or hardware-in-the-loop unit tests"))),
+            Map.entry("embedded-rtos", new QuestBlueprint(
+                    "Command the Real-Time Scheduler", BossQuest.Difficulty.EPIC, 420,
+                    "Design a multitasking firmware application on FreeRTOS, Zephyr, or ESP-IDF with deterministic timing.",
+                    "prj.conf / sdkconfig / platformio.ini",
+                    List.of("Create at least two RTOS tasks with bounded priorities", "Use queues/semaphores instead of busy-wait loops", "Measure stack high-water marks and watchdog safety"))),
+            Map.entry("embedded-rust", new QuestBlueprint(
+                    "Bind the Memory-Safe Firmware", BossQuest.Difficulty.EPIC, 420,
+                    "Develop a no_std embedded Rust firmware using embedded-hal, cortex-m, Embassy, or RTIC.",
+                    "Cargo.toml / memory.x",
+                    List.of("Configure an embedded target and no_std runtime", "Blink or drive a peripheral through embedded-hal traits", "Add defmt/probe-rs diagnostics or tests"))),
+
+            // Systems & Low-Level Engineering
+            Map.entry("c-cpp-systems", new QuestBlueprint(
+                    "Carve the Native Foundation", BossQuest.Difficulty.NORMAL, 300,
+                    "Build a portable C/C++ systems utility with CMake or Meson, strict warnings, and sanitizers.",
+                    "CMakeLists.txt / meson.build",
+                    List.of("Configure a CMake/Meson/Make build with strict warnings", "Manage memory safely with clear ownership rules", "Enable ASan/UBSan tests in CI"))),
+            Map.entry("linux-kernel-ebpf", new QuestBlueprint(
+                    "Pierce the Kernel Veil", BossQuest.Difficulty.LEGENDARY, 520,
+                    "Write a Linux kernel module or eBPF tracer that inspects real kernel events safely.",
+                    "Makefile / bpf program",
+                    List.of("Implement a loadable kernel module or libbpf program", "Avoid blocking operations and validate bounds in kernel context", "Provide a reproducible test or trace demonstration"))),
+            Map.entry("zig-asm-wasm", new QuestBlueprint(
+                    "Etch the Low-Level Sigil", BossQuest.Difficulty.EPIC, 400,
+                    "Ship a low-level utility using Zig, assembly, or WebAssembly with a reproducible build.",
+                    "build.zig / *.s / *.wat",
+                    List.of("Configure a Zig or WebAssembly target build", "Implement a performance-critical routine or memory layout", "Add automated tests for exported behavior")))
     );
 
     public List<BossQuest> generateAllQuests(List<EvaluatedSkillNode> evaluatedNodes) {

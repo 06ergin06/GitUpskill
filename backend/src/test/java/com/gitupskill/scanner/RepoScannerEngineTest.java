@@ -3,11 +3,13 @@ package com.gitupskill.scanner;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gitupskill.common.validation.GitHubUsername;
 import com.gitupskill.domain.DetectedSkillSignal;
+import com.gitupskill.scanner.parser.EmbeddedManifestParser;
 import com.gitupskill.scanner.parser.GitHubWorkflowParser;
 import com.gitupskill.scanner.parser.KubernetesManifestParser;
 import com.gitupskill.scanner.parser.PackageJsonParser;
 import com.gitupskill.scanner.parser.PomXmlParser;
 import com.gitupskill.scanner.parser.PythonManifestParser;
+import com.gitupskill.scanner.parser.SystemsBuildParser;
 import com.gitupskill.scanner.parser.TerraformParser;
 import org.junit.jupiter.api.Test;
 
@@ -39,7 +41,9 @@ class RepoScannerEngineTest {
                         new PythonManifestParser(),
                         new TerraformParser(),
                         new KubernetesManifestParser(),
-                        new GitHubWorkflowParser()),
+                        new GitHubWorkflowParser(),
+                        new EmbeddedManifestParser(),
+                        new SystemsBuildParser()),
                 new ScannerProperties(),
                 fixedClock);
     }
@@ -246,5 +250,63 @@ class RepoScannerEngineTest {
                 .orElseThrow();
         assertThat(javaSignal.totalPoints()).isGreaterThan(300);
         assertThat(javaSignal.evidenceSummary()).contains("1 tests").contains("docs");
+    }
+
+    @Test
+    void detectsEmbeddedFirmwareSystemsKernelAndAiMlRepositories() {
+        GitHubRepoClient repoClient = mock(GitHubRepoClient.class);
+        RepoScannerEngine engine = createEngine(repoClient);
+        GitHubUsername user = GitHubUsername.parse("polyglot-hardware");
+
+        when(repoClient.listPublicRepositories(eq(user), isNull(), anyInt()))
+                .thenReturn(List.of(
+                        new GitHubRepoClient.GitHubRepoSummary("esp-firmware", "main", false, false),
+                        new GitHubRepoClient.GitHubRepoSummary("kernel-tracer", "main", false, false),
+                        new GitHubRepoClient.GitHubRepoSummary("ml-lab", "main", false, false)
+                ));
+
+        when(repoClient.listRepositoryFiles(eq(user), eq("esp-firmware"), eq("main"), isNull()))
+                .thenReturn(List.of(
+                        new GitHubRepoClient.RepoTreeEntry("platformio.ini", 420),
+                        new GitHubRepoClient.RepoTreeEntry("src/main.cpp", 1200),
+                        new GitHubRepoClient.RepoTreeEntry("src/sensor.cpp", 900)
+                ));
+        when(repoClient.fetchFileContent(eq(user), eq("esp-firmware"), eq("platformio.ini"), isNull(), anyInt()))
+                .thenReturn(Optional.of("[env:esp32dev]\nplatform = espressif32\nframework = espidf\n"));
+
+        when(repoClient.listRepositoryFiles(eq(user), eq("kernel-tracer"), eq("main"), isNull()))
+                .thenReturn(List.of(
+                        new GitHubRepoClient.RepoTreeEntry("Makefile", 400),
+                        new GitHubRepoClient.RepoTreeEntry("src/tracer.c", 1500),
+                        new GitHubRepoClient.RepoTreeEntry("src/tools.c", 1000)
+                ));
+        when(repoClient.fetchFileContent(eq(user), eq("kernel-tracer"), eq("Makefile"), isNull(), anyInt()))
+                .thenReturn(Optional.of("obj-m += tracer.o\nKDIR := /lib/modules/$(shell uname -r)/build\n"));
+
+        when(repoClient.listRepositoryFiles(eq(user), eq("ml-lab"), eq("main"), isNull()))
+                .thenReturn(List.of(
+                        new GitHubRepoClient.RepoTreeEntry("pyproject.toml", 500),
+                        new GitHubRepoClient.RepoTreeEntry("model.py", 1200),
+                        new GitHubRepoClient.RepoTreeEntry("train.py", 1100)
+                ));
+        when(repoClient.fetchFileContent(eq(user), eq("ml-lab"), eq("pyproject.toml"), isNull(), anyInt()))
+                .thenReturn(Optional.of("[project]\ndependencies = [\"torch\", \"transformers\", \"mlflow\"]\n"));
+
+        RepoScannerEngine.RepoScanOutput output = engine.scanUserRepositories(user, null);
+
+        assertThat(output.signals().stream()
+                .filter(s -> s.repositoryName().equals("esp-firmware"))
+                .map(DetectedSkillSignal::skillId))
+                .contains("embedded-c", "embedded-rtos");
+
+        assertThat(output.signals().stream()
+                .filter(s -> s.repositoryName().equals("kernel-tracer"))
+                .map(DetectedSkillSignal::skillId))
+                .contains("linux-kernel-ebpf", "c-cpp-systems");
+
+        assertThat(output.signals().stream()
+                .filter(s -> s.repositoryName().equals("ml-lab"))
+                .map(DetectedSkillSignal::skillId))
+                .contains("ai-ml-core", "llm-genai", "mlops-serving");
     }
 }

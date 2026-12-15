@@ -18,7 +18,7 @@ class XpCalculationAndBossQuestTest {
 
     @Test
     void catalogHasValidMultiDomainDagAndSixTierEvolutionRanksMatchLevels() {
-        assertThat(catalog.allNodes()).hasSize(31);
+        assertThat(catalog.allNodes()).hasSize(40);
         assertThat(catalog.allEdges()).isNotEmpty();
 
         assertThat(CharacterRank.fromLevel(1)).isEqualTo(CharacterRank.BRONZE);

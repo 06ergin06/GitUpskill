@@ -11,7 +11,7 @@ import java.util.Optional;
 
 /**
  * Canonical Directed Acyclic Graph (DAG) catalog of GitUpskill skill nodes and prerequisite edges
- * covering 31 multi-domain core engineering competencies across 6 verticals.
+ * covering 40 multi-domain core engineering competencies across 9 verticals.
  */
 @Component
 public class SkillTreeCatalog {
@@ -125,7 +125,40 @@ public class SkillTreeCatalog {
                         List.of(), "Automated build, lint, container, and deployment pipelines (GitHub Actions & GitLab CI)."),
                 new SkillNodeDefinition(
                         "automated-testing", "Automated Testing", SkillCategory.CICD_QUALITY, 2, 260, 540,
-                        List.of("github-actions"), "Unit, integration, E2E, and Testcontainers suites (JUnit, Vitest, Playwright, pytest, go test).")
+                        List.of("github-actions"), "Unit, integration, E2E, and Testcontainers suites (JUnit, Vitest, Playwright, pytest, go test)."),
+
+                // === AI / ML & GENERATIVE AI (3 nodes) ===
+                new SkillNodeDefinition(
+                        "ai-ml-core", "AI & ML Frameworks", SkillCategory.AI_ML, 2, 270, 580,
+                        List.of(), "Model training & inference with PyTorch, TensorFlow, JAX, scikit-learn, Keras, and XGBoost."),
+                new SkillNodeDefinition(
+                        "llm-genai", "LLM & GenAI Engineering", SkillCategory.AI_ML, 2, 280, 600,
+                        List.of("ai-ml-core"), "LLM applications with Transformers, LangChain, LlamaIndex, OpenAI/Anthropic SDKs, vLLM, and Ollama."),
+                new SkillNodeDefinition(
+                        "mlops-serving", "MLOps & Model Serving", SkillCategory.AI_ML, 3, 300, 620,
+                        List.of("ai-ml-core"), "Experiment tracking, pipelines & serving with MLflow, W&B, DVC, ONNX Runtime, Ray, BentoML, and Triton."),
+
+                // === EMBEDDED & REAL-TIME FIRMWARE (3 nodes) ===
+                new SkillNodeDefinition(
+                        "embedded-c", "Embedded C/C++ & HAL", SkillCategory.EMBEDDED, 1, 240, 520,
+                        List.of(), "Bare-metal and HAL firmware with PlatformIO, Arduino, ESP-IDF, STM32, AVR, and C/C++ toolchains."),
+                new SkillNodeDefinition(
+                        "embedded-rtos", "RTOS & Real-Time Firmware", SkillCategory.EMBEDDED, 2, 280, 580,
+                        List.of("embedded-c"), "Real-time firmware with FreeRTOS, Zephyr, ESP-IDF, RT-Thread, NuttX, and CMSIS-RTOS."),
+                new SkillNodeDefinition(
+                        "embedded-rust", "Embedded Rust (no_std)", SkillCategory.EMBEDDED, 2, 280, 580,
+                        List.of("embedded-c"), "Memory-safe firmware with embedded-hal, cortex-m, Embassy, RTIC, ESP-HAL, and probe-rs."),
+
+                // === SYSTEMS & LOW-LEVEL ENGINEERING (3 nodes) ===
+                new SkillNodeDefinition(
+                        "c-cpp-systems", "C / C++ Systems & Build", SkillCategory.SYSTEMS, 1, 230, 500,
+                        List.of(), "Native systems code with CMake, Make, Meson, Bazel, C/C++ toolchains, and low-level craft."),
+                new SkillNodeDefinition(
+                        "linux-kernel-ebpf", "Linux, Kernel & eBPF", SkillCategory.SYSTEMS, 3, 310, 620,
+                        List.of("c-cpp-systems"), "Linux kernel modules, eBPF observability, POSIX/system calls, io_uring, and low-level daemons."),
+                new SkillNodeDefinition(
+                        "zig-asm-wasm", "Zig, Assembly & WebAssembly", SkillCategory.SYSTEMS, 2, 270, 560,
+                        List.of("c-cpp-systems"), "Low-level builds with Zig, assembly (.s/.asm), linker scripts, and WebAssembly targets.")
         );
 
         Map<String, SkillNodeDefinition> map = new LinkedHashMap<>();

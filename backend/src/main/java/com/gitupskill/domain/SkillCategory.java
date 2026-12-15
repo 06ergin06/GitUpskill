@@ -6,5 +6,8 @@ public enum SkillCategory {
     DATA_MESSAGING,
     CONTAINERS_ORCHESTRATION,
     CLOUD_IAC,
-    CICD_QUALITY
+    CICD_QUALITY,
+    AI_ML,
+    EMBEDDED,
+    SYSTEMS
 }

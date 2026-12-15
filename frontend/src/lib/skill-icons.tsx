@@ -311,6 +311,96 @@ const SKILL_LOGO_SPECS: Record<string, SkillLogoSpec> = {
       <path d="M10.5 16.5l3.6 3.6 7.4-8.2" fill="none" stroke="#6EE7B7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     `,
   },
+  "ai-ml-core": {
+    brandColor: "#8B5CF6",
+    viewBox: "0 0 32 32",
+    markup: `
+      <line x1="8" y1="9" x2="16" y2="16" stroke="#C4B5FD" stroke-width="1.8"/>
+      <line x1="24" y1="9" x2="16" y2="16" stroke="#C4B5FD" stroke-width="1.8"/>
+      <line x1="8" y1="23" x2="16" y2="16" stroke="#C4B5FD" stroke-width="1.8"/>
+      <line x1="24" y1="23" x2="16" y2="16" stroke="#C4B5FD" stroke-width="1.8"/>
+      <circle cx="8" cy="9" r="3" fill="#A78BFA"/>
+      <circle cx="24" cy="9" r="3" fill="#A78BFA"/>
+      <circle cx="8" cy="23" r="3" fill="#A78BFA"/>
+      <circle cx="24" cy="23" r="3" fill="#A78BFA"/>
+      <circle cx="16" cy="16" r="4" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.4"/>
+    `,
+  },
+  "llm-genai": {
+    brandColor: "#EC4899",
+    viewBox: "0 0 32 32",
+    markup: `
+      <path d="M5 8.5A3.5 3.5 0 0 1 8.5 5h15A3.5 3.5 0 0 1 27 8.5v9a3.5 3.5 0 0 1-3.5 3.5H15l-6 5v-5h-.5A3.5 3.5 0 0 1 5 17.5v-9z" fill="#EC4899"/>
+      <path d="M12 15.5l2.4-2.4 2.2 2.2 3.6-4.1" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="23.5" cy="7" r="2.2" fill="#F9A8D4"/>
+    `,
+  },
+  "mlops-serving": {
+    brandColor: "#06B6D4",
+    viewBox: "0 0 32 32",
+    markup: `
+      <rect x="5" y="6" width="22" height="7" rx="2" fill="#0891B2"/>
+      <rect x="5" y="15" width="22" height="7" rx="2" fill="#06B6D4"/>
+      <rect x="5" y="24" width="22" height="4" rx="1.5" fill="#22D3EE"/>
+      <circle cx="9" cy="9.5" r="1.3" fill="#ECFEFF"/>
+      <circle cx="9" cy="18.5" r="1.3" fill="#ECFEFF"/>
+      <path d="M19 18.5l3-3m0 0v3m0-3h-3" fill="none" stroke="#ECFEFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    `,
+  },
+  "embedded-c": {
+    brandColor: "#22C55E",
+    viewBox: "0 0 32 32",
+    markup: `
+      <rect x="8" y="8" width="16" height="16" rx="2.5" fill="#166534" stroke="#22C55E" stroke-width="1.8"/>
+      <path d="M11 4v4M16 4v4M21 4v4M11 24v4M16 24v4M21 24v4M4 11h4M4 16h4M4 21h4M24 11h4M24 16h4M24 21h4" stroke="#86EFAC" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="16" y="20.5" text-anchor="middle" fill="#DCFCE7" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="800">C</text>
+    `,
+  },
+  "embedded-rtos": {
+    brandColor: "#F59E0B",
+    viewBox: "0 0 32 32",
+    markup: `
+      <rect x="8" y="8" width="16" height="16" rx="2.5" fill="#78350F" stroke="#F59E0B" stroke-width="1.8"/>
+      <path d="M11 4v4M21 4v4M11 24v4M21 24v4M4 11h4M4 21h4M24 11h4M24 21h4" stroke="#FCD34D" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="4.4" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
+      <path d="M16 13.2V16l2 1.6" fill="none" stroke="#FDE68A" stroke-width="1.5" stroke-linecap="round"/>
+    `,
+  },
+  "embedded-rust": {
+    brandColor: "#F97316",
+    viewBox: "0 0 32 32",
+    markup: `
+      <rect x="8" y="8" width="16" height="16" rx="2.5" fill="#431407" stroke="#F97316" stroke-width="1.8"/>
+      <path d="M11 4v4M16 4v4M21 4v4M11 24v4M16 24v4M21 24v4M4 11h4M4 16h4M4 21h4M24 11h4M24 16h4M24 21h4" stroke="#FDBA74" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="16" y="20" text-anchor="middle" fill="#FFEDD5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="800">RS</text>
+    `,
+  },
+  "c-cpp-systems": {
+    brandColor: "#3B82F6",
+    viewBox: "0 0 32 32",
+    markup: `
+      <polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.8"/>
+      <text x="16" y="20" text-anchor="middle" fill="#DBEAFE" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="800">C++</text>
+    `,
+  },
+  "linux-kernel-ebpf": {
+    brandColor: "#FACC15",
+    viewBox: "0 0 32 32",
+    markup: `
+      <rect x="3.5" y="6" width="25" height="20" rx="4" fill="#1C1917" stroke="#FACC15" stroke-width="1.8"/>
+      <path d="M8 12l4 3.5-4 3.5" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 19h8" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22.5 10.5h2v2h-2z" fill="#FACC15"/>
+    `,
+  },
+  "zig-asm-wasm": {
+    brandColor: "#F7A41D",
+    viewBox: "0 0 32 32",
+    markup: `
+      <polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5" fill="#3F2A0A" stroke="#F7A41D" stroke-width="1.8"/>
+      <path d="M20.5 7.5L11 17h5l-4.5 7.5L21 15h-5l4.5-7.5z" fill="#F7A41D"/>
+    `,
+  },
 };
 
 const FALLBACK_SPEC: SkillLogoSpec = {

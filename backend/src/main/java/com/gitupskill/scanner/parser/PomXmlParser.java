@@ -115,6 +115,18 @@ public class PomXmlParser implements ArtifactParser {
                     tcBonus > 0 ? "JUnit + Testcontainers integration testing" : "Automated Maven test suite"));
         }
 
+        if (containsAny(coordinates, "ai.djl", "deeplearning4j", "org.nd4j", "tribuo")) {
+            signals.add(signal("ai-ml-core", file, 260, 45, "JVM ML runtime (DJL / DeepLearning4J)"));
+        }
+
+        if (containsAny(coordinates, "langchain4j", "spring-ai", "org.springframework.ai")) {
+            signals.add(signal("llm-genai", file, 260, 45, "JVM LLM integration (LangChain4j / Spring AI)"));
+        }
+
+        if (containsAny(coordinates, "onnxruntime", "triton")) {
+            signals.add(signal("mlops-serving", file, 260, 35, "JVM model serving runtime (ONNX / Triton)"));
+        }
+
         return signals;
     }
 

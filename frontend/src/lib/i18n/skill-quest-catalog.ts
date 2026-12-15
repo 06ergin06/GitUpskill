@@ -689,6 +689,204 @@ export const SKILL_QUEST_CATALOG: Record<string, LocalizedSkillQuestEntry> = {
       ],
     },
   },
+  "ai-ml-core": {
+    summary: {
+      tr: "PyTorch, TensorFlow, JAX, scikit-learn, Keras ve XGBoost ile model eğitimi ve çıkarım.",
+      en: "Model training and inference with PyTorch, TensorFlow, JAX, scikit-learn, Keras, and XGBoost.",
+    },
+    questBrief: {
+      tr: "PyTorch, TensorFlow, JAX veya scikit-learn ile tekrarlanabilir bir ML modeli eğit, değerlendir ve dışa aktar.",
+      en: "Train, evaluate, and export a reproducible ML model using PyTorch, TensorFlow, JAX, or scikit-learn.",
+    },
+    questCriteria: {
+      tr: [
+        "Bir ML çerçevesi bağımlılığı ekle (PyTorch/TensorFlow/JAX/scikit-learn)",
+        "Eğitim ve değerlendirme metriklerini tekrarlanabilir biçimde kaydet",
+        "Çıkarım kodunu birim testleriyle birlikte yayınla",
+      ],
+      en: [
+        "Add an ML framework dependency (PyTorch/TensorFlow/JAX/scikit-learn)",
+        "Track reproducible training and evaluation metrics",
+        "Ship inference code with unit tests",
+      ],
+    },
+  },
+  "llm-genai": {
+    summary: {
+      tr: "Transformers, LangChain, LlamaIndex, OpenAI/Anthropic SDK'ları, vLLM ve Ollama ile LLM uygulamaları.",
+      en: "LLM applications with Transformers, LangChain, LlamaIndex, OpenAI/Anthropic SDKs, vLLM, and Ollama.",
+    },
+    questBrief: {
+      tr: "Prompt şablonları, retrieval destekli bağlam ve güvenli çıktı doğrulamasıyla bir LLM uygulaması geliştir.",
+      en: "Build an LLM application with prompt templates, retrieval grounding, and safe output validation.",
+    },
+    questCriteria: {
+      tr: [
+        "LLM SDK veya Transformers/LangChain yığınını entegre et",
+        "Prompt'ları retrieval ve açık bağlam sınırlarıyla besle",
+        "Prompt/çıktı güvenlik kuralları için testler ekle",
+      ],
+      en: [
+        "Integrate an LLM SDK or Transformers/LangChain stack",
+        "Ground prompts with retrieval and explicit context limits",
+        "Add tests for prompt/output guardrails",
+      ],
+    },
+  },
+  "mlops-serving": {
+    summary: {
+      tr: "MLflow, W&B, DVC, ONNX Runtime, Ray, BentoML ve Triton ile deney takibi, pipeline ve model servisi.",
+      en: "Experiment tracking, pipelines, and model serving with MLflow, W&B, DVC, ONNX Runtime, Ray, BentoML, and Triton.",
+    },
+    questBrief: {
+      tr: "Bir modeli MLOps araçlarıyla paketle, takip et ve izlenen bir çıkarım uç noktası arkasında sun.",
+      en: "Package, track, and serve a model behind a monitored inference endpoint using MLOps tooling.",
+    },
+    questCriteria: {
+      tr: [
+        "MLflow, W&B veya DVC ile deneyleri takip et",
+        "Modeli ONNX'e aktar veya BentoML/Triton ile sun",
+        "Çıkarım servisine gecikme ve sağlık kontrolleri ekle",
+      ],
+      en: [
+        "Track experiments with MLflow, W&B, or DVC",
+        "Export the model to ONNX or serve via BentoML/Triton",
+        "Add latency and health checks for the inference service",
+      ],
+    },
+  },
+  "embedded-c": {
+    summary: {
+      tr: "PlatformIO, Arduino, ESP-IDF, STM32, AVR ve C/C++ araç zincirleriyle çıplak metal ve HAL firmware.",
+      en: "Bare-metal and HAL firmware with PlatformIO, Arduino, ESP-IDF, STM32, AVR, and C/C++ toolchains.",
+    },
+    questBrief: {
+      tr: "PlatformIO, ESP-IDF, STM32 veya Arduino ile çıplak metal veya HAL tabanlı bir firmware projesi geliştir.",
+      en: "Build a bare-metal or HAL firmware project with PlatformIO, ESP-IDF, STM32, or Arduino.",
+    },
+    questCriteria: {
+      tr: [
+        "Hedef geliştirme kartı ve firmware çerçevesini yapılandır",
+        "GPIO/çevre birimi sürücü mantığını ana döngüden ayır",
+        "Host tarafı veya donanım döngüsünde birim testleri ekle",
+      ],
+      en: [
+        "Configure an embedded target board and framework",
+        "Implement GPIO/peripheral driver logic outside the main loop",
+        "Add host-side or hardware-in-the-loop unit tests",
+      ],
+    },
+  },
+  "embedded-rtos": {
+    summary: {
+      tr: "FreeRTOS, Zephyr, ESP-IDF, RT-Thread, NuttX ve CMSIS-RTOS ile gerçek zamanlı firmware.",
+      en: "Real-time firmware with FreeRTOS, Zephyr, ESP-IDF, RT-Thread, NuttX, and CMSIS-RTOS.",
+    },
+    questBrief: {
+      tr: "FreeRTOS, Zephyr veya ESP-IDF üzerinde deterministik zamanlamalı çok görevli bir firmware uygulaması tasarla.",
+      en: "Design a multitasking firmware application on FreeRTOS, Zephyr, or ESP-IDF with deterministic timing.",
+    },
+    questCriteria: {
+      tr: [
+        "Sınırlı önceliklerle en az iki RTOS görevi oluştur",
+        "Meşgul bekleme yerine kuyruk/semafor kullan",
+        "Yığın yüksek su izini ve watchdog güvenliğini ölç",
+      ],
+      en: [
+        "Create at least two RTOS tasks with bounded priorities",
+        "Use queues/semaphores instead of busy-wait loops",
+        "Measure stack high-water marks and watchdog safety",
+      ],
+    },
+  },
+  "embedded-rust": {
+    summary: {
+      tr: "embedded-hal, cortex-m, Embassy, RTIC, ESP-HAL ve probe-rs ile bellek güvenli firmware.",
+      en: "Memory-safe firmware with embedded-hal, cortex-m, Embassy, RTIC, ESP-HAL, and probe-rs.",
+    },
+    questBrief: {
+      tr: "embedded-hal, cortex-m, Embassy veya RTIC ile no_std bir embedded Rust firmware geliştir.",
+      en: "Develop a no_std embedded Rust firmware using embedded-hal, cortex-m, Embassy, or RTIC.",
+    },
+    questCriteria: {
+      tr: [
+        "Embedded hedef ve no_std çalışma ortamını yapılandır",
+        "embedded-hal trait'leri üzerinden bir çevre birimini sür",
+        "defmt/probe-rs tanılaması veya testler ekle",
+      ],
+      en: [
+        "Configure an embedded target and no_std runtime",
+        "Drive a peripheral through embedded-hal traits",
+        "Add defmt/probe-rs diagnostics or tests",
+      ],
+    },
+  },
+  "c-cpp-systems": {
+    summary: {
+      tr: "CMake, Make, Meson, Bazel ve C/C++ araç zincirleriyle düşük seviyeli sistem kodları.",
+      en: "Native systems code with CMake, Make, Meson, Bazel, C/C++ toolchains, and low-level craft.",
+    },
+    questBrief: {
+      tr: "CMake veya Meson, katı uyarılar ve sanitizer'larla taşınabilir bir C/C++ sistem aracı geliştir.",
+      en: "Build a portable C/C++ systems utility with CMake or Meson, strict warnings, and sanitizers.",
+    },
+    questCriteria: {
+      tr: [
+        "Katı uyarılarla CMake/Meson/Make derlemesi yapılandır",
+        "Net sahiplik kurallarıyla bellek yönetimini güvenceye al",
+        "CI içinde ASan/UBSan testlerini etkinleştir",
+      ],
+      en: [
+        "Configure a CMake/Meson/Make build with strict warnings",
+        "Manage memory safely with clear ownership rules",
+        "Enable ASan/UBSan tests in CI",
+      ],
+    },
+  },
+  "linux-kernel-ebpf": {
+    summary: {
+      tr: "Linux kernel modülleri, eBPF gözlemlenebilirliği, POSIX sistem çağrıları ve io_uring.",
+      en: "Linux kernel modules, eBPF observability, POSIX system calls, io_uring, and low-level daemons.",
+    },
+    questBrief: {
+      tr: "Gerçek kernel olaylarını güvenli biçimde inceleyen bir Linux kernel modülü veya eBPF izleyici yaz.",
+      en: "Write a Linux kernel module or eBPF tracer that inspects real kernel events safely.",
+    },
+    questCriteria: {
+      tr: [
+        "Yüklenebilir bir kernel modülü veya libbpf programı uygula",
+        "Kernel bağlamında bloklayan işlemlerden kaçın ve sınırları doğrula",
+        "Tekrarlanabilir bir test veya izleme demosu sağla",
+      ],
+      en: [
+        "Implement a loadable kernel module or libbpf program",
+        "Avoid blocking operations and validate bounds in kernel context",
+        "Provide a reproducible test or trace demonstration",
+      ],
+    },
+  },
+  "zig-asm-wasm": {
+    summary: {
+      tr: "Zig, assembly (.s/.asm), linker script'leri ve WebAssembly hedefleriyle düşük seviyeli geliştirme.",
+      en: "Low-level builds with Zig, assembly (.s/.asm), linker scripts, and WebAssembly targets.",
+    },
+    questBrief: {
+      tr: "Zig, assembly veya WebAssembly ile tekrarlanabilir derlemeye sahip düşük seviyeli bir araç yayınla.",
+      en: "Ship a low-level utility using Zig, assembly, or WebAssembly with a reproducible build.",
+    },
+    questCriteria: {
+      tr: [
+        "Zig veya WebAssembly hedef derlemesini yapılandır",
+        "Performans kritik bir rutin veya bellek düzeni uygula",
+        "Dışa aktarılan davranış için otomatik testler ekle",
+      ],
+      en: [
+        "Configure a Zig or WebAssembly target build",
+        "Implement a performance-critical routine or memory layout",
+        "Add automated tests for exported behavior",
+      ],
+    },
+  },
 };
 
 export function getLocalizedSkillSummary(

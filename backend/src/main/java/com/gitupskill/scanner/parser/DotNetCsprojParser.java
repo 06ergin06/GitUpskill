@@ -107,6 +107,14 @@ public class DotNetCsprojParser implements ArtifactParser {
             signals.add(signal("automated-testing", file, 220, testBonus, ".NET automated test suite (xUnit/NUnit)"));
         }
 
+        if (containsAny(packages, "microsoft.ml", "torchsharp", "ml.net")) {
+            signals.add(signal("ai-ml-core", file, 260, 45, ".NET ML runtime (ML.NET / TorchSharp)"));
+        }
+
+        if (containsAny(packages, "microsoft.semantickernel", "langchain")) {
+            signals.add(signal("llm-genai", file, 260, 40, ".NET LLM integration (Semantic Kernel)"));
+        }
+
         return signals;
     }
 

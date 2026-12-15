@@ -36,7 +36,7 @@
 Çoğu profil analiz aracı yalnızca **commit sayısına**, **yıldızlara** veya **dil yüzdelerine** bakar.  
 **GitUpskill** ise bir geliştiricinin gerçekten ne inşa ettiğini anlamak için doğrudan kod tabanının içine bakar:
 
-- `pom.xml`, `package.json`, `Dockerfile`, Kubernetes YAML'ları, Terraform (`*.tf`) ve CI/CD iş akışlarını inceler.
+- `pom.xml`, `package.json`, `pyproject.toml`, `Dockerfile`, Kubernetes YAML'ları, Terraform (`*.tf`), `platformio.ini`, `sdkconfig`, `CMakeLists.txt`, `Makefile` ve CI/CD iş akışlarını inceler.
 - Şişirilmiş veya boş repoları **Anti-Gaming Kod Doğrulaması** ile eler; **Genişlik (Breadth) × Derinlik (Depth)** ekseninde adil bir XP hesaplar.
 - Eksik kaldığın mühendislik pratiklerini (test, konteynerizasyon, altyapı otomasyonu vb.) **Boss Quest** olarak önüne koyar.
 - Tüm bu emeği **holografik 6 aşamalı bir CPU Geliştirici Kartına** dönüştürür.
@@ -92,7 +92,7 @@ Açtığın başarılara göre kartının üzerinde sergileyebileceğin özel **
 ## ✨ Öne Çıkan Özellikler
 
 ### 🌳 Etkileşimli Yetkinlik Ağacı (Skill Tree)
-Teknolojilerini yalnızca düz bir liste olarak görmek yerine; **Backend**, **Frontend**, **DevOps & Cloud**, **Veri & Mesajlaşma** ve **Güvenlik/Test** dallarına ayrılmış etkileşimli bir düğüm haritası üzerinde keşfet. Her düğüme tıklayarak hangi repodan ne kadar XP kazandığını görebilirsin.
+Teknolojilerini yalnızca düz bir liste olarak görmek yerine; **Backend**, **Frontend**, **DevOps & Cloud**, **Veri & Mesajlaşma**, **Güvenlik/Test**, **AI/ML**, **Gömülü & RTOS** ve **Sistem & Düşük Seviye** dallarına ayrılmış etkileşimli bir düğüm haritası üzerinde keşfet. Her düğüme tıklayarak hangi repodan ne kadar XP kazandığını görebilirsin.
 
 ### 🛡️ Anti-Gaming Kod Doğrulama & İki Eksenli XP
 Tek bir boş `Dockerfile` veya kopyala-yapıştır yapılandırma dosyası tam puan kazandırmaz. Tarama motoru, hem teknoloji çeşitliliğini (**Breadth**) hem de gerçek mühendislik derinliğini (**Depth**) ölçerek anlamlı bir seviye ve XP üretir.

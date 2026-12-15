@@ -333,4 +333,103 @@ class ArtifactParsersTest {
         assertThat(vanillaJsSignals.stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
                 .containsExactlyInAnyOrder("typescript", "react");
     }
+
+    @Test
+    void detectsAiMlEmbeddedAndSystemsStacks() {
+        // Python AI/ML + LLM + MLOps
+        PythonManifestParser pyParser = new PythonManifestParser();
+        List<DetectedSkillSignal> pyMl = pyParser.parse(new ArtifactFile("ml-lab", "pyproject.toml", """
+                [project]
+                dependencies = ["torch", "transformers", "langchain", "mlflow", "onnxruntime", "pytest"]
+                """));
+        assertThat(pyMl.stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("ai-ml-core", "llm-genai", "mlops-serving");
+
+        // JS/TS GenAI & ML runtime
+        PackageJsonParser pkgParser = new PackageJsonParser(new ObjectMapper());
+        List<DetectedSkillSignal> jsMl = pkgParser.parse(new ArtifactFile("ai-web", "package.json", """
+                {
+                  "dependencies": {
+                    "@tensorflow/tfjs": "4.22.0",
+                    "@langchain/openai": "0.3.0",
+                    "onnxruntime-web": "1.20.0"
+                  }
+                }
+                """));
+        assertThat(jsMl.stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("ai-ml-core", "llm-genai", "mlops-serving");
+
+        // Embedded Rust & Rust ML
+        RustCargoParser rustParser = new RustCargoParser();
+        List<DetectedSkillSignal> rustEmbedded = rustParser.parse(new ArtifactFile("fw", "Cargo.toml", """
+                [package]
+                name = "blinky"
+                [dependencies]
+                embedded-hal = "1.0"
+                cortex-m = "0.7"
+                embassy-executor = "0.6"
+                candle-core = "0.8"
+                tokenizers = "0.20"
+                """));
+        assertThat(rustEmbedded.stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("embedded-rust", "ai-ml-core", "llm-genai");
+
+        // Embedded C/C++ + RTOS manifests
+        EmbeddedManifestParser embeddedParser = new EmbeddedManifestParser();
+        assertThat(embeddedParser.supportsPath("firmware/platformio.ini")).isTrue();
+        assertThat(embeddedParser.supportsPath("firmware/src/main.cpp")).isFalse();
+        List<DetectedSkillSignal> pioSignals = embeddedParser.parse(new ArtifactFile("fw", "platformio.ini", """
+                [env:esp32dev]
+                platform = espressif32
+                board = esp32dev
+                framework = espidf
+                lib_deps = freertos
+                """));
+        assertThat(pioSignals.stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("embedded-c", "embedded-rtos");
+
+        List<DetectedSkillSignal> zephyrSignals = embeddedParser.parse(new ArtifactFile("zephyr-app", "prj.conf", """
+                CONFIG_GPIO=y
+                CONFIG_FREERTOS_HZ=1000
+                """));
+        assertThat(zephyrSignals.stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("embedded-c", "embedded-rtos");
+
+        // Systems: Zig, native CMake, Linux kernel/eBPF, embedded CMake
+        SystemsBuildParser systemsParser = new SystemsBuildParser();
+        assertThat(systemsParser.supportsPath("build.zig")).isTrue();
+        assertThat(systemsParser.supportsPath("node_modules/pkg/CMakeLists.txt")).isFalse();
+        assertThat(systemsParser.parse(new ArtifactFile("zig-tool", "build.zig", """
+                const std = @import("std");
+                pub fn build(b: *std.Build) void {
+                    _ = b.addExecutable(.{ .name = "tool", .root_module = undefined });
+                }
+                """))
+                .stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("zig-asm-wasm");
+
+        assertThat(systemsParser.parse(new ArtifactFile("native", "CMakeLists.txt", """
+                cmake_minimum_required(VERSION 3.24)
+                project(native_worker CXX)
+                add_executable(worker src/main.cpp)
+                target_compile_options(worker PRIVATE -Wall -Wextra -fsanitize=address)
+                """))
+                .stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("c-cpp-systems");
+
+        assertThat(systemsParser.parse(new ArtifactFile("kmod", "Makefile", """
+                obj-m += tracer.o
+                KDIR := /lib/modules/$(shell uname -r)/build
+                """)).stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("linux-kernel-ebpf");
+
+        assertThat(systemsParser.parse(new ArtifactFile("stm32-fw", "CMakeLists.txt", """
+                cmake_minimum_required(VERSION 3.20)
+                project(stm32_fw C)
+                set(CMAKE_C_COMPILER arm-none-eabi-gcc)
+                add_subdirectory(freertos)
+                """))
+                .stream().map(DetectedSkillSignal::skillId).collect(Collectors.toSet()))
+                .contains("embedded-c", "embedded-rtos");
+    }
 }

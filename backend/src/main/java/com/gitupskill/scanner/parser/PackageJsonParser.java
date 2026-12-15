@@ -173,6 +173,25 @@ public class PackageJsonParser implements ArtifactParser {
             signals.add(signal("automated-testing", file, 210, e2eBonus, "Automated JS/TS testing framework"));
         }
 
+        if (hasAny(deps, "@tensorflow/tfjs", "@tensorflow/tfjs-node", "@tensorflow/tfjs-node-gpu", "brain.js", "ml5")) {
+            int mlBonus = hasAny(deps, "@tensorflow/tfjs-node", "@tensorflow/tfjs-node-gpu") ? 45 : 25;
+            signals.add(signal("ai-ml-core", file, 250, mlBonus, "JavaScript / TensorFlow.js ML runtime"));
+        }
+
+        if (hasAny(deps,
+                "openai", "@anthropic-ai/sdk", "ai", "@ai-sdk/openai", "@ai-sdk/anthropic", "@ai-sdk/google",
+                "langchain", "@langchain/core", "@langchain/openai", "@langchain/anthropic", "@langchain/langgraph",
+                "llamaindex", "@llamaindex/core", "cohere-ai", "replicate", "ollama", "mistralai",
+                "@mistralai/mistralai", "@google/genai", "@google/generative-ai",
+                "@xenova/transformers", "@huggingface/transformers", "@huggingface/inference")) {
+            int llmBonus = hasAny(deps, "langchain", "@langchain/core", "llamaindex", "@huggingface/transformers") ? 45 : 30;
+            signals.add(signal("llm-genai", file, 260, llmBonus, "LLM / GenAI SDK integration in Node/TypeScript"));
+        }
+
+        if (hasAny(deps, "onnxruntime-node", "onnxruntime-web", "mlflow", "@wandb/sdk")) {
+            signals.add(signal("mlops-serving", file, 270, 35, "JS/TS model serving or experiment tracking client"));
+        }
+
         return signals;
     }
 

@@ -91,6 +91,14 @@ public class GoModParser implements ArtifactParser {
             signals.add(signal("automated-testing", file, 220, testBonus, "Go automated testing (testify/testcontainers)"));
         }
 
+        if (containsAny(lower, "gorgonia.org/gorgonia", "goml.io/goml")) {
+            signals.add(signal("ai-ml-core", file, 260, 40, "Go machine learning library"));
+        }
+
+        if (containsAny(lower, "tmc/langchaingo", "sashabaranov/go-openai", "ollama/ollama/api")) {
+            signals.add(signal("llm-genai", file, 260, 40, "Go LLM / GenAI SDK integration"));
+        }
+
         return signals;
     }
 

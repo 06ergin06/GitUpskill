@@ -27,6 +27,10 @@ public class XpCalculationEngine {
     private static final double MASTERY_OVERFLOW_RATIO = 0.25;
     private static final double MAX_SINGLE_REPO_NODE_RATIO = 0.60;
     private static final int SUSTAINED_REPO_MIN_POINTS = 150;
+    // Keep breadth normalization at least as wide as the original 31-node / 6-track catalog so
+    // adding new domains never dilutes existing profiles' XP or rank progression.
+    private static final double BASELINE_BREADTH_NODE_DENOMINATOR = 31.0;
+    private static final double BASELINE_TRACK_DENOMINATOR = 6.0;
 
     private final SkillTreeCatalog catalog;
 
@@ -175,10 +179,11 @@ public class XpCalculationEngine {
                     acc.evidences()));
         }
 
-        // Axis 1: Competence Breadth (0-100) scaled against actual catalog size, capped <= 1,200 XP
-        double totalNodes = Math.max(1.0, catalog.allNodes().size());
+        // Axis 1: Competence Breadth (0-100) scaled against catalog size with legacy baseline floor
+        double totalNodes = Math.max(1.0, Math.min(catalog.allNodes().size(), BASELINE_BREADTH_NODE_DENOMINATOR));
         double skillCoveragePts = Math.min(65.0, (effectiveBreadthNodes / totalNodes) * 65.0);
-        double trackCoveragePts = (unlockedTracks.size() / (double) SkillCategory.values().length) * 35.0;
+        double trackDenominator = Math.max(1.0, Math.min(SkillCategory.values().length, BASELINE_TRACK_DENOMINATOR));
+        double trackCoveragePts = Math.min(35.0, (unlockedTracks.size() / trackDenominator) * 35.0);
         int breadthScore = (int) Math.min(100, Math.round(skillCoveragePts + trackCoveragePts));
         int breadthXp = (int) Math.round(breadthScore * 12.0);
 

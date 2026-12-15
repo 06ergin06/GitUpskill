@@ -4,7 +4,10 @@ export type SkillCategory =
   | "DATA_MESSAGING"
   | "CONTAINERS_ORCHESTRATION"
   | "CLOUD_IAC"
-  | "CICD_QUALITY";
+  | "CICD_QUALITY"
+  | "AI_ML"
+  | "EMBEDDED"
+  | "SYSTEMS";
 
 export type ArtifactType =
   | "POM_XML"
@@ -20,6 +23,8 @@ export type ArtifactType =
   | "GITHUB_WORKFLOW"
   | "GITLAB_CI"
   | "TERRAFORM"
+  | "EMBEDDED_MANIFEST"
+  | "SYSTEMS_BUILD"
   | "REPO_METADATA";
 
 export type NodeStatus = "UNLOCKED" | "AVAILABLE" | "LOCKED";
